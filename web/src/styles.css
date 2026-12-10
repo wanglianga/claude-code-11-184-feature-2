@@ -140,3 +140,111 @@ textarea { resize: vertical; margin: 8px 0; }
 .comment-quote { background: var(--panel-2); border-left: 3px solid var(--accent); margin: 12px 0; padding: 10px 14px; border-radius: 0 8px 8px 0; }
 .comment-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
 .role-panel { margin-top: 8px; }
+
+/* ---------- 顶部角色导航 ---------- */
+.topnav { display: flex; gap: 16px; flex: 1; justify-content: center; flex-wrap: wrap; }
+.nav-link { color: var(--muted); text-decoration: none; font-size: 14px; padding: 4px 2px; border-bottom: 2px solid transparent; }
+.nav-link:hover { color: var(--text); border-bottom-color: var(--accent); }
+
+.btn-small { padding: 4px 10px; font-size: 13px; border-radius: 6px; }
+.btn-large { padding: 11px 22px; font-size: 16px; }
+
+/* ---------- 复试接待台 ---------- */
+.rec-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.rec-head h2 { margin: 0 0 6px; }
+.rec-head-actions { display: flex; gap: 8px; }
+.rec-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 14px 0 18px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; display: flex; flex-direction: column; gap: 4px; }
+.stat b { font-size: 28px; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: 13px; }
+.stat-live b { color: #46d18a; }
+
+.room-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.room-card { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.room-code { display: flex; align-items: baseline; gap: 10px; }
+.room-code-num { font-size: 26px; font-weight: 800; color: var(--accent-2); font-variant-numeric: tabular-nums; }
+.room-code-name { font-weight: 600; }
+.room-note { margin: 0; font-size: 12.5px; line-height: 1.6; }
+.room-occ { display: flex; align-items: center; gap: 8px; font-size: 13.5px; padding: 7px 10px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line); }
+.room-occ .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); display: inline-block; }
+.occ-admitted { border-color: rgba(70, 209, 138, 0.5); }
+.occ-admitted .dot { background: #46d18a; box-shadow: 0 0 8px #46d18a; }
+.occ-waiting .dot { background: var(--accent-2); }
+.occ-checked_in .dot { background: var(--accent); }
+.occ-empty { color: var(--muted); }
+
+.appt-list { display: flex; flex-direction: column; gap: 12px; }
+.appt-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 14px; }
+@media (max-width: 1100px) { .appt-card { grid-template-columns: 1fr; } }
+.appt-id { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.appt-candidate { font-size: 17px; font-weight: 700; }
+.appt-role { font-size: 13px; }
+.status-badge { font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
+.st-booked { color: var(--muted); }
+.st-checked { color: #8fb4ff; border-color: rgba(79, 140, 255, 0.5); }
+.st-waiting { color: var(--accent-2); border-color: rgba(242, 193, 78, 0.5); }
+.st-admitted { color: #46d18a; border-color: rgba(70, 209, 138, 0.55); background: rgba(70, 209, 138, 0.08); }
+.st-done { color: var(--muted); }
+.st-cancel { color: var(--danger); border-color: rgba(229, 99, 111, 0.5); }
+.appt-rooms { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+.room-pill { font-size: 13px; background: var(--panel-2); border: 1px dashed var(--line); border-radius: 8px; padding: 6px 10px; }
+.room-pill-current { border-style: solid; }
+.room-changed { border-color: var(--accent-2); }
+.change-tag { color: var(--accent-2); margin-left: 8px; font-size: 12px; }
+.room-arrow { color: var(--muted); }
+.appt-times { font-size: 13px; font-variant-numeric: tabular-nums; }
+.appt-actions { display: flex; flex-direction: column; gap: 8px; align-items: stretch; justify-content: center; }
+.btn-admit { background: #2f7d5b; border-color: #2f7d5b; color: #eafff5; }
+.btn-admit:hover { background: #37946c; }
+.admit-done { font-size: 12.5px; line-height: 1.6; }
+.change-box { margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 13.5px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.change-pending { background: rgba(242, 193, 78, 0.08); border: 1px solid rgba(242, 193, 78, 0.45); }
+.change-confirmed { background: rgba(70, 209, 138, 0.08); border: 1px solid rgba(70, 209, 138, 0.4); }
+.change-cancelled, .change-rejected { background: var(--panel-2); border: 1px solid var(--line); color: var(--muted); }
+.change-panel { margin-top: 10px; padding: 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+.change-panel label { display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: 13px; flex: 1; min-width: 260px; }
+.rec-error-banner { margin-top: 12px; }
+
+/* ---------- 评委待办 / 房间入口 ---------- */
+.todo-list { display: flex; flex-direction: column; gap: 12px; }
+.todo-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.todo-title { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.todo-room { font-size: 17px; font-weight: 800; color: var(--accent-2); }
+.todo-candidate { font-size: 18px; font-weight: 700; }
+.todo-meta { margin-top: 6px; font-size: 13px; }
+.todo-empty { background: var(--panel); border: 1px dashed var(--line); border-radius: 12px; padding: 36px; text-align: center; color: var(--muted); line-height: 1.8; }
+.room-directory-link { margin-top: 16px; }
+.room-entry-card .btn { margin-top: 4px; text-align: center; }
+.entry-head h2 { margin: 8px 0 18px; }
+.entry-gate { border-radius: 14px; padding: 26px; border: 1px solid var(--line); background: var(--panel); }
+.entry-open { border-color: rgba(70, 209, 138, 0.5); }
+.entry-locked { border-color: rgba(229, 99, 111, 0.45); }
+.gate-banner { border-radius: 10px; padding: 14px 18px; font-size: 16px; font-weight: 600; line-height: 1.7; margin-bottom: 18px; }
+.gate-banner-open { background: rgba(70, 209, 138, 0.1); color: #6fe3ac; border: 1px solid rgba(70, 209, 138, 0.4); }
+.gate-banner-locked { background: rgba(229, 99, 111, 0.1); color: #ff9aa4; border: 1px solid rgba(229, 99, 111, 0.4); }
+.entry-candidate { font-size: 17px; margin-bottom: 18px; }
+.entry-schedule { max-width: 640px; }
+.entry-schedule .meta-table td:first-child { width: 120px; }
+
+/* ---------- 复试评分台 ---------- */
+.room-review-grid { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 16px; align-items: start; }
+@media (max-width: 1200px) { .room-review-grid { grid-template-columns: 1fr; } }
+.evidence-panel, .score-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.evidence-primary img { width: 100%; border-radius: 10px; border: 1px solid var(--line); background: #000; display: block; }
+.evidence-caption { margin: 10px 0; line-height: 1.7; font-size: 14px; }
+.basis-active { background: #2f7d5b; border-color: #2f7d5b; color: #eafff5; }
+.evidence-thumbs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 14px; }
+.evidence-thumb { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px; cursor: pointer; text-align: left; display: flex; flex-direction: column; gap: 6px; color: var(--text); }
+.evidence-thumb.active { border-color: var(--accent-2); box-shadow: 0 0 0 1px var(--accent-2) inset; }
+.evidence-thumb img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; display: block; }
+.evidence-thumb-title { font-size: 12.5px; line-height: 1.5; }
+.evidence-use { align-self: flex-start; }
+.score-form h3 { margin-top: 0; }
+.score-overall-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.score-overall-row input { width: 90px; }
+.dim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.dim-row { display: flex; flex-direction: column; gap: 5px; color: var(--muted); font-size: 13px; }
+.dim-row input { width: 100%; }
+.basis-ref { background: var(--panel-2); border: 1px solid var(--line); border-left: 3px solid var(--accent-2); border-radius: 8px; padding: 10px 12px; font-size: 13.5px; line-height: 1.6; margin-bottom: 10px; }
+.score-form textarea { margin: 0 0 12px; }
+.score-saved { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: rgba(70, 209, 138, 0.1); border: 1px solid rgba(70, 209, 138, 0.4); color: #6fe3ac; font-size: 13px; line-height: 1.7; }

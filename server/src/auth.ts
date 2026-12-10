@@ -26,7 +26,7 @@ function hmac(s: string): string {
 export interface SessionUser {
   id: string;
   username: string;
-  role: 'actor' | 'judge';
+  role: 'actor' | 'judge' | 'reception';
   displayName: string;
 }
 

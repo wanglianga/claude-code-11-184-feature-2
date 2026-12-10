@@ -8,5 +8,9 @@ if [ ! -f /app/media/.done ]; then
   python3 /app/media-gen/generate_samples.py
 fi
 
+# 复试房间证据帧（从两份侠客样片精确抽帧，幂等；已存在则复用）。
+echo "[entrypoint] 准备复试房间证据帧…"
+python3 /app/media-gen/make_room_evidence.py || echo "[entrypoint] 证据帧生成跳过（样片缺失时可稍后手工运行）"
+
 cd /app/server
 exec node dist/index.js

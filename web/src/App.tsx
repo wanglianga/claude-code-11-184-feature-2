@@ -4,8 +4,12 @@ import { api, type User } from './api';
 import ActorPage from './pages/ActorPage';
 import CommentPage from './pages/CommentPage';
 import JudgePage from './pages/JudgePage';
+import JudgeTodosPage from './pages/JudgeTodosPage';
 import LoginPage from './pages/LoginPage';
+import ReceptionPage from './pages/ReceptionPage';
 import ReviewPage from './pages/ReviewPage';
+import RoomEntryPage, { RoomDirectoryPage } from './pages/RoomEntryPage';
+import RoomReviewPage from './pages/RoomReviewPage';
 
 interface AuthCtx {
   user: User | null;
@@ -17,18 +21,59 @@ interface AuthCtx {
 const Ctx = createContext<AuthCtx>(null as never);
 export const useAuth = () => useContext(Ctx);
 
+function roleLabel(role: User['role']): string {
+  if (role === 'actor') return '演员';
+  if (role === 'reception') return '接待员';
+  return '评委';
+}
+
+function NavLinks({ role }: { role: User['role'] }) {
+  if (role === 'reception') {
+    return (
+      <nav className="topnav" data-testid="topnav">
+        <Link className="nav-link" data-testid="nav-reception" to="/reception">
+          接待工作台（报到 / 候场 / 入场 / 换房）
+        </Link>
+      </nav>
+    );
+  }
+  if (role === 'judge') {
+    return (
+      <nav className="topnav" data-testid="topnav">
+        <Link className="nav-link" data-testid="nav-todos" to="/todos">
+          复试待办
+        </Link>
+        <Link className="nav-link" data-testid="nav-rooms" to="/rooms">
+          房间入口
+        </Link>
+        <Link className="nav-link" data-testid="nav-judge-hall" to="/judge">
+          评阅大厅
+        </Link>
+      </nav>
+    );
+  }
+  return (
+    <nav className="topnav" data-testid="topnav">
+      <Link className="nav-link" data-testid="nav-actor" to="/actor">
+        我的演员台
+      </Link>
+    </nav>
+  );
+}
+
 function Shell({ children }: { children: React.ReactNode }) {
   const { user, logout } = useAuth();
   const nav = useNavigate();
   return (
     <div className="shell">
       <header className="topbar">
-        <Link to="/" className="brand">试镜评阅台</Link>
+        <Link to="/" className="brand">试镜评阅台 · 复试房</Link>
+        {user && <NavLinks role={user.role} />}
         <span className="topbar-right">
           {user && (
             <>
               <span className="who" data-testid="whoami">
-                {user.displayName}（{user.role === 'actor' ? '演员' : '评委'}）
+                {user.displayName}（{roleLabel(user.role)}）
               </span>
               <button
                 className="btn btn-ghost"
@@ -51,7 +96,17 @@ function Shell({ children }: { children: React.ReactNode }) {
 function Home() {
   const { user } = useAuth();
   if (!user) return <Navigate to="/login" replace />;
-  return <Navigate to={user.role === 'actor' ? '/actor' : '/judge'} replace />;
+  if (user.role === 'actor') return <Navigate to="/actor" replace />;
+  if (user.role === 'reception') return <Navigate to="/reception" replace />;
+  return <Navigate to="/judge" replace />;
+}
+
+/** 角色路由守卫：不匹配时回到各自首页。 */
+function RoleGate({ role, children }: { role: User['role']; children: React.ReactNode }) {
+  const { user } = useAuth();
+  if (!user) return <Navigate to="/login" replace />;
+  if (user.role !== role) return <Navigate to="/" replace />;
+  return <>{children}</>;
 }
 
 export default function App() {
@@ -86,8 +141,20 @@ export default function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/actor" element={<ActorPage />} />
           <Route path="/judge" element={<JudgePage />} />
+          <Route path="/reception" element={
+            <RoleGate role="reception"><ReceptionPage /></RoleGate>
+          } />
+          <Route path="/todos" element={
+            <RoleGate role="judge"><JudgeTodosPage /></RoleGate>
+          } />
+          <Route path="/rooms" element={<RoomDirectoryPage />} />
+          <Route path="/room/:roomId" element={<RoomEntryPage />} />
+          <Route path="/room-review/:appointmentId" element={
+            <RoleGate role="judge"><RoomReviewPage /></RoleGate>
+          } />
           <Route path="/review/:id" element={<ReviewPage />} />
           <Route path="/comments/:id" element={<CommentPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Shell>
     </Ctx.Provider>

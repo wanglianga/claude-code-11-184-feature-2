@@ -16,7 +16,9 @@ export default function LoginPage() {
     setError('');
     try {
       const user = await login(username, password);
-      nav(user.role === 'actor' ? '/actor' : '/judge');
+      if (user.role === 'actor') nav('/actor');
+      else if (user.role === 'reception') nav('/reception');
+      else nav('/judge');
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -52,7 +54,8 @@ export default function LoginPage() {
           {busy ? '登录中…' : '登录'}
         </button>
         <p className="muted">
-          测试账号：演员 actor1/actor1、actor2/actor2；评委 judge1/judge1、judge2/judge2
+          测试账号：接待 reception1/reception1；演员 actor1/actor1、actor2/actor2；
+          评委 judge1/judge1、judge2/judge2
         </p>
       </form>
     </div>

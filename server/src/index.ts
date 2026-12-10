@@ -9,6 +9,7 @@ import { migrate } from './db.js';
 import { MEDIA_ROOT } from './media.js';
 import { REPO_ROOT } from './paths.js';
 import { registerRoutes } from './routes.js';
+import { registerRoomRoutes } from './rooms-routes.js';
 import { seed } from './seed.js';
 
 const PORT = Number(process.env.PORT || 8080);
@@ -29,6 +30,7 @@ async function main() {
   });
 
   registerRoutes(app);
+  registerRoomRoutes(app);
 
   // 媒体静态文件（HLS 分片 / 雪碧图 / 原片 / 评语帧图）
   await app.register(fastifyStatic, {
